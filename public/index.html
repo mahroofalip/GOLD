@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurum Gold Desk</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">A</div><div><b>AURUM</b><small>GOLD DESK</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="side-link active"><span>◈</span> Overview</button>
+    <button class="side-link" id="jumpChart"><span>⌁</span> Live chart</button>
+    <button class="side-link" id="jumpRisk"><span>▤</span> Risk calculator</button>
+    <div class="side-bottom"><div class="connection" id="sideConnection"><i></i><span>Waiting for MT5</span></div><small>READ-ONLY MARKET DATA</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">MARKET WORKSPACE / VAL ETAX</div><h1>Gold overview</h1></div>
+      <div class="top-actions"><div class="symbol-pill"><span class="gold-dot"></span>XAUUSD.vxc <span class="muted">· Spot Gold</span></div><div class="clock" id="clock">--:--:--</div></div>
+    </header>
+    <section class="hero-grid">
+      <article class="price-card panel">
+        <div class="card-top"><span class="eyebrow">LIVE GOLD PRICE</span><span class="status-pill waiting" id="feedStatus"><i></i> WAITING FOR MT5</span></div>
+        <div class="price-row"><div class="price" id="midPrice">—</div><div class="currency">USD / OZ</div></div>
+        <div class="quote-row"><span>BID <b id="bid">—</b></span><span>ASK <b id="ask">—</b></span><span>SPREAD <b id="spread">—</b></span></div>
+        <div class="price-foot"><span id="lastUpdate">No market data received yet</span><span class="symbol-caption">Valetax · XAUUSD.vxc</span></div>
+      </article>
+      <article class="metric-card panel"><div class="metric-label">SESSION HIGH</div><div class="metric-value" id="sessionHigh">—</div><div class="metric-note">From loaded M1 candles</div><div class="metric-glyph">↗</div></article>
+      <article class="metric-card panel"><div class="metric-label">SESSION LOW</div><div class="metric-value" id="sessionLow">—</div><div class="metric-note">From loaded M1 candles</div><div class="metric-glyph">↘</div></article>
+      <article class="metric-card panel"><div class="metric-label">FEED AGE</div><div class="metric-value" id="feedAge">—</div><div class="metric-note">Seconds since MT5 update</div><div class="metric-glyph">◷</div></article>
+    </section>
+    <section class="content-grid" id="chartSection">
+      <article class="panel chart-panel">
+        <div class="section-head"><div><div class="eyebrow">PRICE ACTION</div><h2>Gold chart</h2><p>Read-only candles streamed directly from your MT5 terminal</p></div><div class="chart-actions"><button class="fullscreen-btn" id="chartFullscreen" type="button">⛶ Full screen</button><div class="timeframes" id="timeframes"><button class="tf active" data-tf="M1">1m</button><button class="tf" data-tf="M5">5m</button><button class="tf" data-tf="M15">15m</button><button class="tf" data-tf="M30">30m</button><button class="tf" data-tf="H1">1h</button><button class="tf" data-tf="H4">4h</button></div></div></div>
+        <div class="chart-legend"><span><i class="bull"></i> Bullish</span><span><i class="bear"></i> Bearish</span><span class="chart-note" id="chartNote">Waiting for candle feed</span></div>
+        <div class="profile-key"><span><i class="profile-bar"></i> Volume profile (tick-volume estimate)</span><span><i class="poc-key"></i> POC</span><span><i class="va-key"></i> Value area 70%</span><span><i class="fvg-bull-key"></i> Bullish FVG</span><span><i class="fvg-bear-key"></i> Bearish FVG</span></div>
+        <div class="orderflow-strip" id="orderFlowStrip"><span>DELTA <b id="deltaValue">—</b></span><span>DELTA SCORE <b id="deltaScore">—</b></span><span>FLOW BIAS <b id="deltaBias">WAIT</b></span><span>AMD PHASE <b id="amdPhase">WAITING</b></span></div>
+        <section class="market-voice" id="marketVoice" aria-live="polite">
+          <div class="voice-avatar">A</div>
+          <div class="voice-copy"><div class="voice-top"><b id="voiceHeadline">MARKET COMMENTARY</b><span id="voiceTone">WAITING FOR DATA</span></div>
+          <p id="voiceText">I’m watching the Gold candles. Once enough data arrives, I’ll explain whether price is moving sideways, breaking out, sweeping liquidity, or trending.</p></div>
+        </section>
+        <canvas id="chart" height="380"></canvas>
+        <div class="chart-empty" id="chartEmpty">Connect the MT5 Gold Bridge to load live candles.</div>
+      </article>
+      <aside class="right-stack">
+        <article class="panel info-panel"><div class="eyebrow">MARKET SNAPSHOT</div><h2>Current conditions</h2><div class="snapshot-row"><span>Selected symbol</span><b>XAUUSD.vxc</b></div><div class="snapshot-row"><span>Latest timeframe</span><b id="snapshotTf">M1</b></div><div class="snapshot-row"><span>Loaded candles</span><b id="candleCount">0</b></div><div class="snapshot-row"><span>Last candle close</span><b id="lastClose">—</b></div><div class="snapshot-row"><span>Connection</span><b id="connectionText" class="warn">Waiting</b></div></article>
+        <article class="panel setup-panel" id="setupPanel">
+          <div class="eyebrow">SMART-MONEY STYLE SCANNER</div><h2>Trade setup radar</h2>
+          <div class="setup-status wait" id="setupStatus">WAITING FOR DATA</div>
+          <div class="setup-direction" id="setupDirection">No confirmed setup</div>
+          <div class="setup-score"><div><span>CONFLUENCE SCORE</span><b id="setupScore">—</b></div><div class="score-track"><i id="scoreFill"></i></div></div>
+          <div class="setup-checks" id="setupChecks">
+            <div><span>Liquidity sweep</span><b>—</b></div><div><span>Structure break</span><b>—</b></div><div><span>Fair value gap</span><b>—</b></div><div><span>Displacement</span><b>—</b></div><div><span>Relative tick volume</span><b>—</b></div>
+          </div>
+          <div class="setup-levels"><div><span>Entry reference</span><b id="setupEntry">—</b></div><div><span>Invalidation</span><b id="setupStop">—</b></div><div><span>2R reference</span><b id="setupTarget">—</b></div></div>
+          <p class="setup-foot" id="setupFoot">Waiting for enough candles. Scanner is heuristic and does not identify actual institutional orders.</p>
+        </article>
+        <article class="panel note-panel"><div class="eyebrow">DESK NOTE</div><h2>Data transparency</h2><p>This screen displays broker-supplied bid/ask and candle data. If the feed stops, the last price remains visible and the status changes to STALE. No synthetic prices or automatic trade signals are generated.</p></article>
+      </aside>
+    </section>
+    <section class="panel strategy-panel" id="strategySection">
+      <div class="section-head strategy-heading">
+        <div><div class="eyebrow">AURUM INSTITUTIONAL PLAYBOOK</div><h2>Smart Money trade map</h2><p>Liquidity → displacement → structure shift → imbalance retest → risk-defined decision</p></div>
+        <span class="strategy-mode">RULE-BASED · NO AUTO EXECUTION</span>
+      </div>
+      <div class="signal-banner wait" id="signalBanner">
+        <div class="signal-icon" id="signalIcon">Ⅱ</div>
+        <div class="signal-main"><small>LIVE STRATEGY DECISION</small><strong id="signalDecision">WAIT</strong><span id="signalReason">Waiting for enough broker candles and a confirmed setup.</span></div>
+        <div class="signal-score"><small>CONFLUENCE</small><b id="signalScore">0 / 100</b><div class="signal-meter"><i id="signalMeter"></i></div></div>
+      </div>
+      <div class="sound-console">
+        <div class="sound-console-head"><div><b>Signal sound alerts</b><small>Choose a different sound for each situation</small></div><button type="button" id="enableSounds" class="sound-enable">Enable sounds</button></div>
+        <div class="sound-grid">
+          <label><span>BUY signal</span><select id="soundBuy"><option value="triple">Rising triple chime</option><option value="chime">Bright chime</option><option value="bell">Single bell</option><option value="sonar">Sonar ping</option><option value="siren">Urgent siren</option><option value="double">Double beep</option><option value="none">Mute</option></select><button type="button" data-test-sound="soundBuy">Test</button></label>
+          <label><span>SELL signal</span><select id="soundSell"><option value="double">Descending double beep</option><option value="bell">Single bell</option><option value="chime">Bright chime</option><option value="sonar">Sonar ping</option><option value="siren">Urgent siren</option><option value="triple">Rising triple chime</option><option value="none">Mute</option></select><button type="button" data-test-sound="soundSell">Test</button></label>
+          <label><span>WAIT / no trade</span><select id="soundWait"><option value="soft">Soft low tone</option><option value="double">Double beep</option><option value="bell">Single bell</option><option value="chime">Bright chime</option><option value="sonar">Sonar ping</option><option value="none">Mute</option></select><button type="button" data-test-sound="soundWait">Test</button></label>
+          <label><span>Setup forming</span><select id="soundForming"><option value="sonar">Sonar ping</option><option value="soft">Soft low tone</option><option value="double">Double beep</option><option value="chime">Bright chime</option><option value="bell">Single bell</option><option value="none">Mute</option></select><button type="button" data-test-sound="soundForming">Test</button></label>
+          <label><span>MT5 feed lost / stale</span><select id="soundStale"><option value="siren">Urgent siren</option><option value="bell">Single bell</option><option value="double">Double beep</option><option value="sonar">Sonar ping</option><option value="soft">Soft low tone</option><option value="none">Mute</option></select><button type="button" data-test-sound="soundStale">Test</button></label>
+        </div>
+        <div class="sound-footer"><label class="volume-label">Volume <input id="alertVolume" type="range" min="0" max="100" value="45"></label><span id="soundStatus">Sounds disabled until you enable them</span></div>
+      </div>
+      <div class="playbook-flow" id="playbookFlow">
+        <div class="flow-node" data-step="liquidity"><span class="flow-num">01</span><i>◉</i><b>Liquidity</b><small>Sweep & reclaim</small><em>WAITING</em></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="displacement"><span class="flow-num">02</span><i>ϟ</i><b>Displacement</b><small>Strong impulse</small><em>WAITING</em></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="structure"><span class="flow-num">03</span><i>⌁</i><b>Structure shift</b><small>BOS / MSS proxy</small><em>WAITING</em></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="imbalance"><span class="flow-num">04</span><i>▥</i><b>Imbalance</b><small>FVG candidate</small><em>WAITING</em></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="execution"><span class="flow-num">05</span><i>◎</i><b>Execution plan</b><small>Retest & risk</small><em>WAITING</em></div>
+      </div>
+      <div class="strategy-bottom">
+        <div class="strategy-level"><small>ENTRY REFERENCE</small><b id="signalEntry">—</b></div>
+        <div class="strategy-level"><small>INVALIDATION</small><b id="signalInvalidation">—</b></div>
+        <div class="strategy-level"><small>2R TARGET REFERENCE</small><b id="signalTarget">—</b></div>
+        <div class="strategy-level"><small>MARKET BIAS</small><b id="signalBias">NEUTRAL</b></div>
+      </div>
+      <p class="strategy-disclaimer">Educational decision support, not proof of institutional activity. The scanner uses candle structure and broker tick-volume proxies; it cannot see bank orders, full order flow or hidden liquidity. BUY / SELL appears only when strict rule conditions align. Otherwise the correct output is WAIT. Confirm spread, session, news and risk manually.</p>
+    </section>
+    <section class="panel risk-panel" id="riskSection">
+      <div class="section-head"><div><div class="eyebrow">POSITION PLANNING</div><h2>Risk calculator</h2><p>Estimate position risk before placing a demo trade manually.</p></div><span class="read-only">CALCULATOR ONLY · NO ORDERS</span></div>
+      <div class="risk-inputs">
+        <label>Account balance (USD)<input id="balance" type="number" min="0" step="100" value="1000"></label>
+        <label>Risk per trade (%)<input id="riskPct" type="number" min="0.1" max="5" step="0.1" value="1"></label>
+        <label>Stop distance (price)<input id="stopDistance" type="number" min="0.01" step="0.1" value="5"></label>
+        <label>Contract size<input id="contractSize" type="number" min="0.01" step="1" value="100"></label>
+      </div>
+      <div class="risk-result"><div><small>MAX PLANNED LOSS</small><b id="riskCash">$10.00</b></div><div><small>ESTIMATED LOT SIZE</small><b id="lotSize">0.020</b></div><div class="risk-disclaimer">Confirm your broker's contract size, tick value and minimum lot in MT5. This estimate is not an order ticket.</div></div>
+    </section>
+    <footer> AURUM GOLD DESK <span>LOCAL APP · READ-ONLY · DEMO TEST FIRST</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
